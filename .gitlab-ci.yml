@@ -1,10 +1,12 @@
 stages:
-  - publish
+  - check
 
-mirror:
-  stage: publish
+# The mirror rules of Gitness wait for a green pipeline before they push to the other repositories: without any
+# job, nothing would be mirrored.
+check:
+  stage: check
   script:
-    - setsid ./ci/mirror.sh
+    - test -s README.md
   only:
     - /^(main.*)$/
   tags:
